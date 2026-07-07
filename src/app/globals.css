@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* ============================================
+   Design Tokens — all colors live here as CSS
+   variables. Never hard-code a color in a
+   component; reference a variable instead.
+   ============================================ */
+:root {
+  /* Surfaces */
+  --color-body-bg: #ffffff;
+  --color-page-bg: #f5f9fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f9fa;
+
+  /* Borders / dividers */
+  --color-border: #e9eef0;
+  --color-border-light: #eff3f4;
+
+  /* Text */
+  --color-text-primary: #1a1d1f;
+  --color-text-secondary: #6f7c82;
+  --color-text-muted: #9ca9ae;
+  --color-text-breadcrumb: #8a9599;
+  --color-text-on-primary: #ffffff;
+
+  /* Brand / primary (teal-green) */
+  --color-primary: #1ea196;
+  --color-primary-hover: #2c978d;
+  --color-primary-light: #e7f4f2;
+
+  /* Accent (play button, ratings) */
+  --color-accent: #e2574c;
+  --color-accent-light: #fdeceb;
+
+  /* Status badges */
+  --color-badge-green-bg: #eaf6f3;
+  --color-badge-green-text: #3aa99e;
+  --color-badge-pink-bg: #fdeef0;
+  --color-badge-pink-text: #f16c82;
+
+  /* Icons */
+  --color-icon-muted: #c7ced1;
+  --color-icon-strong: #6f7c82;
+
+  /* Progress bar */
+  --color-progress-track: #e9edee;
+  --color-progress-fill: #6abd8a;
+  --color-progress-label: #485293;
+  --color-progress-bubble-bg: #ffffff;
+  --color-progress-bubble-border: #C8C8C8;
+
+  /* Avatars (deterministic palette, cycled by index) */
+  --color-avatar-1-bg: #e7f4f2;
+  --color-avatar-1-text: #3aa99e;
+  --color-avatar-2-bg: #fdeef0;
+  --color-avatar-2-text: #f16c82;
+  --color-avatar-3-bg: #eef1fd;
+  --color-avatar-3-text: #6c7fe0;
+
+  /* Focus ring for accessibility */
+  --color-focus-ring: #3aa99e;
+
+  /* Shadow */
+  --shadow-soft: 0 0 20px 20px #c7c7c71f;
+}
+
+@theme inline {
+  --color-body-bg: var(--color-body-bg);
+  --color-page-bg: var(--color-page-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+
+  --color-border: var(--color-border);
+  --color-border-light: var(--color-border-light);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-breadcrumb: var(--color-text-breadcrumb);
+  --color-text-on-primary: var(--color-text-on-primary);
+
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-light: var(--color-primary-light);
+
+  --color-accent: var(--color-accent);
+  --color-accent-light: var(--color-accent-light);
+
+  --color-badge-green-bg: var(--color-badge-green-bg);
+  --color-badge-green-text: var(--color-badge-green-text);
+  --color-badge-pink-bg: var(--color-badge-pink-bg);
+  --color-badge-pink-text: var(--color-badge-pink-text);
+
+  --color-icon-muted: var(--color-icon-muted);
+  --color-icon-strong: var(--color-icon-strong);
+
+  --color-progress-track: var(--color-progress-track);
+  --color-progress-fill: var(--color-progress-fill);
+  --color-progress-label: var(--color-progress-label);
+  --color-progress-bubble-bg: var(--color-progress-bubble-bg);
+  --color-progress-bubble-border: var(--color-progress-bubble-border);
+
+  --color-avatar-1-bg: var(--color-avatar-1-bg);
+  --color-avatar-1-text: var(--color-avatar-1-text);
+  --color-avatar-2-bg: var(--color-avatar-2-bg);
+  --color-avatar-2-text: var(--color-avatar-2-text);
+  --color-avatar-3-bg: var(--color-avatar-3-bg);
+  --color-avatar-3-text: var(--color-avatar-3-text);
+
+  --color-shadow-soft: var(--shadow-soft);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-body-bg);
+  color: var(--color-text-primary);
+  font-family: "League Spartan", ui-sans-serif, system-ui, sans-serif;
+}
+
+button{
+  cursor: pointer;
+}
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
